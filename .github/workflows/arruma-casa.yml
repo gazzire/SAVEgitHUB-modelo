@@ -1,0 +1,28 @@
+name: Tidy up
+
+# Every day at 11:00 UTC, and also from the Run workflow button.
+on:
+  schedule:
+    - cron: "0 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  report:
+    # The template itself never reports, only your copy.
+    if: ${{ !github.event.repository.is_template }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest -v
+      - run: python saveghub.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SAVE_TOKEN: ${{ secrets.SAVE_TOKEN }}
