@@ -1,3 +1,5 @@
+![SAVEgitHUB](capa-savegithub-animado.gif)
+
 # SAVEgitHUB
 
 A daily tidy-up of your GitHub. It checks all your repositories and opens a report here, which reaches you by email. [Português](README.pt-BR.md)
