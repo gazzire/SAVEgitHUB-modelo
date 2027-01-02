@@ -1,4 +1,4 @@
-![SAVEgitHUB](capa-savegithub-variado-forte.gif)
+![SAVEgitHUB](capa-savegithub-grande.gif)
 
 # SAVEgitHUB
 
